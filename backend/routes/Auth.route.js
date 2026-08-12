@@ -1,8 +1,8 @@
 import express from "express";
-import { googleLogin } from "../controllers/Auth.controller.js";
+import { googleLogin, logout } from "../controllers/Auth.controller.js";
 const router = express.Router();
 
 router.post("/google", googleLogin);
-
+router.post("/logout", logout);
 
 export default router;

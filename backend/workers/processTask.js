@@ -1,6 +1,6 @@
 import { updateTask } from "../helpers/updateTask.js";
 import { amazonSearch } from "../playwright/amazon.js";
-const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+import { googleSearch } from "../playwright/google.js";
 
 export const processTask = async (task) => {
     const startTime = Date.now();
@@ -31,6 +31,10 @@ export const processTask = async (task) => {
                 result = await amazonSearch(task);
                 break;
 
+            case "google":
+                result = await googleSearch(task);
+                break;
+
             default:
                 throw new Error("Website Not Supported");
         }
@@ -44,6 +48,8 @@ export const processTask = async (task) => {
             log: "Task completed successfully",
         });
     } catch (error) {
+        console.error("❌ Task failed:", error.message);
+        console.error(error.stack);
         await updateTask(task, {
             status: "failed",
             currentStep: "Failed",

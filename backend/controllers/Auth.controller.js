@@ -2,6 +2,12 @@ import { OAuth2Client } from "google-auth-library";
 import User from "../Models/UserModel.js";
 import { generateAccessToken, generateRefreshToken } from "../utils/generateJWTToken.js";
 
+export const logout = (req, res) => {
+    res.clearCookie("accessToken", { httpOnly: true, sameSite: "lax" });
+    res.clearCookie("refreshToken", { httpOnly: true, sameSite: "lax" });
+    return res.status(200).json({ success: true, message: "Logged out successfully" });
+};
+
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
 export const googleLogin = async (req, res) => {

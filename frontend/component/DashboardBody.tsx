@@ -7,41 +7,33 @@ import { motion } from "framer-motion";
 import { useTaskStore } from "../store/taskStore";
 import { useMemo } from "react";
 import { useTasks } from "../hooks/UseTask";
+
 function DashboardBody() {
   const { isLoading } = useTasks();
   const { user } = useAuthStore();
-  const { tasks, upsertTask } = useTaskStore();
-  console.log(tasks);
+  const { tasks } = useTaskStore();
+
   const tasksStats = useMemo(
     () =>
       tasks.reduce(
         (acc, curr) => {
-          if (curr.status.toLowerCase() === "completed") {
-            acc.completed++;
-          } else if (curr.status.toLowerCase() === "running") {
-            acc.running++;
-          } else if (curr.status.toLowerCase() === "failed") {
-            acc.failed++;
-          }
+          const status = curr.status.toLowerCase();
+          if (status === "completed") acc.completed++;
+          else if (status === "running") acc.Running++;
+          else if (status === "failed") acc.failed++;
           acc.total++;
           return acc;
         },
-        {
-          completed: 0,
-          running: 0,
-          failed: 0,
-          total: 0,
-        },
+        { completed: 0, Running: 0, failed: 0, total: 0 },
       ),
-
-    [tasks, upsertTask],
+    [tasks],
   );
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-black text-slate-900">
-          WelCome{" "}
+          Welcome{" "}
           <motion.span
             initial={{ opacity: 0.4, x: -100, width: "10%" }}
             animate={{ opacity: 1, x: 0, width: "100%" }}
@@ -57,7 +49,14 @@ function DashboardBody() {
       </div>
 
       {isLoading ? (
-        <>wait...</>
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          {[1, 2, 3, 4].map((n) => (
+            <div
+              key={n}
+              className="h-28 w-full animate-pulse rounded-3xl bg-slate-100 border border-slate-200/40"
+            />
+          ))}
+        </div>
       ) : (
         <>
           <DashboardStats state={tasksStats} />
